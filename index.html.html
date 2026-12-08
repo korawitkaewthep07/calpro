@@ -1,0 +1,597 @@
+<!-- ... existing code ... -->
+        <!-- Poka-Yoke Safety Indicator -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shrink-0 shadow-sm" title="ระบบ Poka-Yoke ป้องกันความผิดพลาดและดูแลความปลอดภัยทำงานอยู่">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span class="hidden sm:inline">Poka-Yoke Guard</span>
+          <span class="sm:hidden">Safe</span>
+        </div>
+        <button id="btn-header-apikey" type="button" onclick="openApiKeyModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 hover:text-emerald-800 text-xs font-semibold transition-colors shrink-0 shadow-sm"
+          title="ตั้งค่าหรือทดสอบ Gemini API Key">
+          <span>🔑</span>
+          <span id="header-apikey-status" class="hidden md:inline">ยังไม่ได้ตั้งค่า Key</span>
+          <span class="md:hidden">API Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+<!-- ... existing code ... -->
+            <!-- AI 1-Day Thai Meal Plan Generator Card -->
+            <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-base font-bold text-slate-900">🤖 ให้ AI จัดตารางเมนูอาหารไทย 1 วันตามแผนนี้</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">จัดชุดอาหารเช้า กลางวัน เย็น ของว่าง ให้ใกล้เคียงแคลอรี่และโปรตีนเป้าหมายของคุณ</p>
+                  <p id="planner-apikey-hint" class="text-[11px] text-amber-700 font-medium mt-1">
+                    💡 ยังไม่ได้ตั้งค่า Gemini API Key — สามารถ <button type="button" onclick="openApiKeyModal()" class="underline font-bold">ตั้งค่า Key ที่นี่</button> หรือกดปุ่มด้านข้างเพื่อทดลองใช้โหมดจำลอง
+                  </p>
+                </div>
+                <button id="btn-gen-meal-plan" type="button" onclick="generateAiThaiMealPlan()"
+                  class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm transition-all shrink-0 disabled:opacity-50">
+                  ✨ สร้างตารางอาหารไทยด้วย AI
+                </button>
+              </div>
+
+              <!-- Prompt Box when API Key is missing -->
+              <div id="planner-missing-key-box" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 space-y-2.5">
+                <p class="text-xs font-bold text-amber-950">🔑 ยังไม่ได้ใส่ Gemini API Key สำหรับเรียกใช้ AI จัดตารางอาหารจริง</p>
+                <p class="text-xs text-amber-800">คุณสามารถกรอก Gemini API Key ของตนเองได้ทันที หรือเลือกทดลองใช้งานด้วยข้อมูลจำลอง (Demo Simulation) เพื่อดูตัวอย่างตารางอาหารก่อนได้ครับ</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="openApiKeyModal()"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                    🔑 กรอก / ตั้งค่า Gemini API Key
+                  </button>
+                  <button type="button" onclick="runSimulatedThaiMealPlan()"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-colors">
+                    🧪 ทดลองโหมดจำลอง (แจ้งชัดเจน)
+                  </button>
+                </div>
+              </div>
+<!-- ... existing code ... -->
+        <div class="p-5 space-y-4">
+          <!-- API Key Quick Status Strip inside Scanner -->
+          <div id="scanner-apikey-bar" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="scanner-key-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+              <span id="scanner-key-text" class="font-medium text-slate-700 truncate">
+                ยังไม่ได้ตั้งค่า Gemini API Key — สามารถใส่ Key จริงหรือทดสอบโหมดจำลองได้
+              </span>
+            </div>
+            <button type="button" onclick="openApiKeyModal()"
+              class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0 transition-colors">
+              🔑 ตั้งค่า Key
+            </button>
+          </div>
+
+          <!-- Hidden Fallback File Inputs & Offscreen Canvas -->
+<!-- ... existing code ... -->
+          <!-- Poka-Yoke Alert: Not Food / Error / Missing API Key -->
+          <div id="ai-error-box" class="hidden rounded-2xl bg-rose-50 border-2 border-rose-300 p-4 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">!</div>
+            <div class="flex-1 text-sm">
+              <p id="ai-error-title" class="font-bold text-rose-800">Poka-Yoke: ตรวจพบว่าภาพนี้ไม่ใช่อาหาร</p>
+              <p id="ai-error-desc" class="text-xs text-rose-700 mt-1 leading-relaxed"></p>
+              <div id="ai-error-actions" class="mt-3 flex flex-wrap gap-2">
+                <button type="button" disabled class="px-3.5 py-1.5 rounded-lg bg-slate-300 text-slate-500 text-xs font-bold cursor-not-allowed">
+                  🔒 ปุ่มบันทึกถูกล็อก (ไม่ใช่อาหาร)
+                </button>
+                <button type="button" onclick="retakeLivePhoto()"
+                  class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors">
+                  📸 ถ่ายรูปอาหารใหม่
+                </button>
+              </div>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+  <!-- ==================== GEMINI API KEY MANAGER MODAL ==================== -->
+  <div id="modal-apikey" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 sm:p-6 space-y-4 animate-fadeUp">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold shrink-0">🔑</div>
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">ตั้งค่า Gemini API Key</h3>
+            <p class="text-xs text-slate-500">เก็บแยกเฉพาะในเบราว์เซอร์ของเครื่องคุณ (localStorage)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeApiKeyModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-sky-900 leading-relaxed space-y-1">
+        <p class="font-bold">วิธีรับ Gemini API Key ฟรีจาก Google AI Studio:</p>
+        <p>1. เข้าไปที่ <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-sky-700">aistudio.google.com</a> แล้วล็อกอินบัญชี Google</p>
+        <p>2. กด <strong>Get API key</strong> > <strong>Create API key</strong> แล้วคัดลอก Key มาวางด้านล่าง</p>
+      </div>
+
+      <div>
+        <label for="modal-apikey-input" class="block text-xs font-bold text-slate-700 mb-1.5">Gemini API Key</label>
+        <div class="relative flex items-center">
+          <input id="modal-apikey-input" type="password" placeholder="วาง Gemini API Key ของคุณที่นี่ (เช่น AIza...)"
+            class="w-full pr-12 pl-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white text-sm font-mono text-slate-900 focus:outline-none focus:border-emerald-500 transition-colors" />
+          <button type="button" onclick="toggleApiKeyVisibility()" title="แสดงหรือซ่อน API Key"
+            class="absolute right-2.5 px-2 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-200/70">
+            <span id="btn-toggle-key-eye">👁️</span>
+          </button>
+        </div>
+        <p id="apikey-test-status" class="hidden mt-2 text-xs font-semibold rounded-lg px-3 py-2"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-2">
+          <button id="btn-test-apikey" type="button" onclick="testGeminiApiKey()"
+            class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition-colors">
+            🔌 ทดสอบ Key
+          </button>
+          <button type="button" onclick="clearGeminiApiKey()"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors">
+            🗑️ ล้าง Key
+          </button>
+        </div>
+        <button type="button" onclick="saveGeminiApiKeyFromModal()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+          ✓ บันทึก Key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM CLEAR MODAL ==================== -->
+<!-- ... existing code ... -->
+    const STORAGE_KEY = 'calpro_smart_wellness_v2';
+    const USER_API_KEY_STORAGE = 'calpro_user_gemini_api_key_v1';
+    const RUNTIME_ENV_KEY = ""; // Leave empty string: Canvas runtime automatically injects the API key when available.
+
+    // 34 Popular Thai Foods across 5 categories: main, side, soup, protein, snack
+<!-- ... existing code ... -->
+    // Application State
+    let state = {
+      profile: {
+        mode: 'lose', // 'lose' | 'maintain' | 'gain'
+        gender: 'male',
+        age: 24,
+        weight: 72,
+        height: 173,
+        activity: 1.55,
+        changeKg: 5,
+        pace: '0.5', // '0.25' | '0.5' | '0.75' | '1.0' | 'custom'
+        customWeeks: 10,
+        maintainWeeks: 8
+      },
+      draftPlan: null,
+      activePlan: null,
+      waterMlToday: 0,
+      logs: [],
+      favorites: ['f02', 'f22', 'f23', 'f25', 'f29'],
+      customFoods: [],
+      aiMealPlan: null,
+      aiMealPlanIsSimulation: false
+    };
+
+    // ==================== GEMINI API KEY MANAGEMENT ====================
+    function getStoredUserApiKey() {
+      try {
+        return (localStorage.getItem(USER_API_KEY_STORAGE) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getEffectiveApiKey() {
+      const userKey = getStoredUserApiKey();
+      if (userKey) return userKey;
+      return (RUNTIME_ENV_KEY || '').trim();
+    }
+
+    function hasConfiguredApiKey() {
+      return Boolean(getEffectiveApiKey());
+    }
+
+    function updateApiKeyBadges() {
+      const userKey = getStoredUserApiKey();
+      const envKey = Boolean((RUNTIME_ENV_KEY || '').trim());
+      const headerBtn = document.getElementById('btn-header-apikey');
+      const headerStatus = document.getElementById('header-apikey-status');
+      const scannerDot = document.getElementById('scanner-key-dot');
+      const scannerText = document.getElementById('scanner-key-text');
+      const plannerHint = document.getElementById('planner-apikey-hint');
+
+      if (userKey) {
+        headerBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold transition-colors shrink-0 shadow-sm';
+        headerStatus.textContent = `Key พร้อมใช้ (${userKey.slice(0, 6)}...)`;
+        scannerDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        scannerText.textContent = `ตั้งค่า Gemini API Key แล้ว (${userKey.slice(0, 6)}••••) — พร้อมวิเคราะห์รูปอาหารจริง`;
+        if (plannerHint) {
+          plannerHint.innerHTML = `✅ ตั้งค่า Gemini API Key แล้ว — พร้อมสร้างตารางอาหารไทยด้วย AI จริง (<button type="button" onclick="openApiKeyModal()" class="underline font-bold">จัดการ Key</button>)`;
+          plannerHint.className = 'text-[11px] text-emerald-700 font-medium mt-1';
+        }
+      } else if (envKey) {
+        headerBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold transition-colors shrink-0 shadow-sm';
+        headerStatus.textContent = 'พร้อมใช้งาน AI';
+        scannerDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        scannerText.textContent = 'พร้อมใช้งาน Gemini AI — ถ่ายหรืออัปโหลดรูปอาหารเพื่อวิเคราะห์ได้เลย';
+        if (plannerHint) {
+          plannerHint.innerHTML = `✅ พร้อมใช้งาน Gemini AI สำหรับจัดตารางอาหารไทย 1 วัน`;
+          plannerHint.className = 'text-[11px] text-emerald-700 font-medium mt-1';
+        }
+      } else {
+        headerBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition-colors shrink-0 shadow-sm';
+        headerStatus.textContent = 'ใส่ Gemini API Key';
+        scannerDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+        scannerText.textContent = 'ยังไม่ได้ใส่ Gemini API Key — สามารถตั้งค่า Key จริงหรือทดสอบโหมดจำลองได้';
+        if (plannerHint) {
+          plannerHint.innerHTML = `💡 ยังไม่ได้ตั้งค่า Gemini API Key — <button type="button" onclick="openApiKeyModal()" class="underline font-bold">ตั้งค่า Key ที่นี่</button> หรือกดปุ่มเพื่อทดลองโหมดจำลอง`;
+          plannerHint.className = 'text-[11px] text-amber-700 font-medium mt-1';
+        }
+      }
+    }
+
+    function openApiKeyModal(prefillMessage = '') {
+      const modal = document.getElementById('modal-apikey');
+      const input = document.getElementById('modal-apikey-input');
+      const statusEl = document.getElementById('apikey-test-status');
+      input.type = 'password';
+      document.getElementById('btn-toggle-key-eye').textContent = '👁️';
+      input.value = getStoredUserApiKey();
+
+      if (prefillMessage) {
+        statusEl.textContent = prefillMessage;
+        statusEl.className = 'mt-2 text-xs font-semibold rounded-lg px-3 py-2 bg-amber-50 text-amber-900 border border-amber-200';
+        statusEl.classList.remove('hidden');
+      } else {
+        statusEl.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeApiKeyModal() {
+      const modal = document.getElementById('modal-apikey');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('modal-apikey-input');
+      const eye = document.getElementById('btn-toggle-key-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        eye.textContent = '👁️';
+      }
+    }
+
+    function setApiKeyStatusFeedback(type, msg) {
+      const el = document.getElementById('apikey-test-status');
+      el.classList.remove('hidden');
+      if (type === 'ok') {
+        el.className = 'mt-2 text-xs font-semibold rounded-lg px-3 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+      } else if (type === 'warn') {
+        el.className = 'mt-2 text-xs font-semibold rounded-lg px-3 py-2 bg-amber-50 text-amber-900 border border-amber-200';
+      } else {
+        el.className = 'mt-2 text-xs font-semibold rounded-lg px-3 py-2 bg-rose-50 text-rose-800 border border-rose-200';
+      }
+      el.textContent = msg;
+    }
+
+    function saveGeminiApiKeyFromModal() {
+      const keyVal = document.getElementById('modal-apikey-input').value.trim();
+      try {
+        if (keyVal) {
+          localStorage.setItem(USER_API_KEY_STORAGE, keyVal);
+          updateApiKeyBadges();
+          document.getElementById('planner-missing-key-box')?.classList.add('hidden');
+          closeApiKeyModal();
+          showToast('บันทึก Gemini API Key ของคุณเรียบร้อยแล้ว');
+        } else {
+          setApiKeyStatusFeedback('warn', 'กรุณาวาง Gemini API Key ก่อนกดบันทึก หรือกดปุ่ม "ล้าง Key" หากต้องการลบ');
+        }
+      } catch (e) {
+        setApiKeyStatusFeedback('err', 'ไม่สามารถบันทึก API Key ลงในเบราว์เซอร์ได้');
+      }
+    }
+
+    function clearGeminiApiKey() {
+      try {
+        localStorage.removeItem(USER_API_KEY_STORAGE);
+      } catch (e) {}
+      document.getElementById('modal-apikey-input').value = '';
+      updateApiKeyBadges();
+      setApiKeyStatusFeedback('warn', 'ล้าง Gemini API Key ออกจากเครื่องนี้แล้ว');
+      showToast('ล้าง Gemini API Key เรียบร้อยแล้ว');
+    }
+
+    async function testGeminiApiKey() {
+      const keyVal = document.getElementById('modal-apikey-input').value.trim() || getEffectiveApiKey();
+      if (!keyVal) {
+        setApiKeyStatusFeedback('warn', 'กรุณากรอก Gemini API Key ก่อนกดทดสอบการเชื่อมต่อ');
+        return;
+      }
+
+      const btn = document.getElementById('btn-test-apikey');
+      btn.disabled = true;
+      setApiKeyStatusFeedback('warn', 'กำลังทดสอบการเชื่อมต่อกับ Gemini API...');
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${keyVal}`;
+      try {
+        const res = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'ตอบแค่คำว่า OK' }] }]
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+          setApiKeyStatusFeedback('ok', '✅ เชื่อมต่อ Gemini API สำเร็จ! API Key นี้พร้อมใช้งานสแกนอาหารและจัดตารางอาหารแล้ว');
+        } else {
+          const apiErr = data?.error?.message || `HTTP ${res.status}`;
+          setApiKeyStatusFeedback('err', `❌ เชื่อมต่อไม่สำเร็จ (${apiErr}) กรุณาตรวจสอบความถูกต้องของ API Key`);
+        }
+      } catch (err) {
+        setApiKeyStatusFeedback('err', '❌ ไม่สามารถติดต่อเซิร์ฟเวอร์ Gemini API ได้ กรุณาตรวจสอบอินเทอร์เน็ต');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ==================== AI 1-DAY THAI MEAL PLAN GENERATOR ====================
+    async function generateAiThaiMealPlan() {
+      const plan = state.draftPlan;
+      if (!plan) return;
+
+      const missingBox = document.getElementById('planner-missing-key-box');
+      const errBox = document.getElementById('ai-meal-error');
+      errBox.classList.add('hidden');
+
+      if (!hasConfiguredApiKey()) {
+        missingBox.classList.remove('hidden');
+        openApiKeyModal('ยังไม่ได้ตั้งค่า Gemini API Key — กรอก Key เพื่อเรียกใช้ AI จัดตารางอาหารจริง หรือปิดหน้าต่างนี้เพื่อทดลองโหมดจำลอง');
+        return;
+      }
+
+      missingBox.classList.add('hidden');
+
+      const btn = document.getElementById('btn-gen-meal-plan');
+      const loading = document.getElementById('ai-meal-loading');
+      const resBox = document.getElementById('ai-meal-result');
+
+      btn.disabled = true;
+      loading.classList.remove('hidden');
+      resBox.classList.add('hidden');
+
+      const modeTh = plan.mode === 'lose' ? 'ลดน้ำหนัก' : (plan.mode === 'gain' ? 'เพิ่มน้ำหนักและสร้างกล้ามเนื้อ' : 'รักษาน้ำหนัก');
+      const prompt = `คุณคือนักโภชนาการไทย ช่วยจัดตารางเมนูอาหารไทยที่หาทานง่าย 1 วัน (4 มื้อ: เช้า, กลางวัน, เย็น, ของว่าง) สำหรับเป้าหมาย "${modeTh}"
+โดยให้พลังงานรวมทั้งวันใกล้เคียง ${plan.targetCal} kcal และโปรตีนรวมใกล้เคียง ${plan.targetPro} กรัม (คาร์บประมาณ ${plan.targetCarbs} กรัม, ไขมันประมาณ ${plan.targetFat} กรัม)
+ตอบเป็น JSON ตาม Schema ที่กำหนด`;
+
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              summary: { type: 'STRING' },
+              meals: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    mealType: { type: 'STRING' },
+                    menuName: { type: 'STRING' },
+                    portion: { type: 'STRING' },
+                    calories: { type: 'NUMBER' },
+                    protein: { type: 'NUMBER' },
+                    carbs: { type: 'NUMBER' },
+                    fat: { type: 'NUMBER' },
+                    tip: { type: 'STRING' }
+                  },
+                  required: ['mealType', 'menuName', 'portion', 'calories', 'protein', 'carbs', 'fat', 'tip']
+                }
+              }
+            },
+            required: ['summary', 'meals']
+          }
+        }
+      };
+
+      const activeKey = getEffectiveApiKey();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${activeKey}`;
+
+      try {
+        const res = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty response');
+
+        state.aiMealPlan = JSON.parse(text);
+        state.aiMealPlanIsSimulation = false;
+        saveState();
+        renderAiMealPlan();
+      } catch (err) {
+        errBox.textContent = 'ไม่สามารถเชื่อมต่อ AI จัดตารางอาหารได้ในขณะนี้ กรุณาตรวจสอบ API Key หรือลองใหม่อีกครั้ง';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        loading.classList.add('hidden');
+      }
+    }
+
+    function runSimulatedThaiMealPlan() {
+      const plan = state.draftPlan || computeWeightPlan(state.profile);
+      document.getElementById('planner-missing-key-box').classList.add('hidden');
+      document.getElementById('ai-meal-error').classList.add('hidden');
+
+      const cal = Math.max(1200, plan.targetCal || 2000);
+      const pro = Math.max(60, plan.targetPro || 120);
+
+      state.aiMealPlan = {
+        summary: `ตารางตัวอย่างโหมดจำลอง (Demo Simulation) สำหรับเป้าหมาย ${cal.toLocaleString('th-TH')} kcal และโปรตีน ${pro} ก. (ไม่ได้เรียกใช้ Gemini API จริง)`,
+        meals: [
+          {
+            mealType: 'มื้อเช้า',
+            menuName: 'ข้าวต้มปลาอินทรี + ไข่ต้ม 1 ฟอง',
+            portion: '1 ชาม + 1 ฟอง',
+            calories: Math.round(cal * 0.25),
+            protein: Math.round(pro * 0.25),
+            carbs: Math.round(cal * 0.25 * 0.45 / 4),
+            fat: Math.round(cal * 0.25 * 0.25 / 9),
+            tip: 'ช่วยเติมโปรตีนและพลังงานเบา ๆ ช่วงเช้า'
+          },
+          {
+            mealType: 'มื้อกลางวัน',
+            menuName: 'ข้าวกะเพราอกไก่ไม่มัน + ผักสด',
+            portion: '1 จาน',
+            calories: Math.round(cal * 0.35),
+            protein: Math.round(pro * 0.35),
+            carbs: Math.round(cal * 0.35 * 0.45 / 4),
+            fat: Math.round(cal * 0.35 * 0.25 / 9),
+            tip: 'เลือกใช้น้ำมันน้อยและเพิ่มผักใบเขียวเพื่ออยู่ท้องนาน'
+          },
+          {
+            mealType: 'มื้อเย็น',
+            menuName: 'แกงจืดเต้าหู้หมูสับ + อกไก่ย่าง',
+            portion: '1 ถ้วย + 100 ก.',
+            calories: Math.round(cal * 0.30),
+            protein: Math.round(pro * 0.30),
+            carbs: Math.round(cal * 0.30 * 0.35 / 4),
+            fat: Math.round(cal * 0.30 * 0.25 / 9),
+            tip: 'มื้อเย็นเน้นโปรตีนและซุปอุ่น ๆ ย่อยง่าย'
+          },
+          {
+            mealType: 'ของว่าง',
+            menuName: 'นมถั่วเหลืองสูตรน้ำตาลน้อย + กล้วยหอม',
+            portion: '1 กล่อง + ครึ่งลูก',
+            calories: Math.round(cal * 0.10),
+            protein: Math.round(pro * 0.10),
+            carbs: Math.round(cal * 0.10 * 0.55 / 4),
+            fat: Math.round(cal * 0.10 * 0.25 / 9),
+            tip: 'แบ่งทานระหว่างวันเพื่อลดอาการหิวจัด'
+          }
+        ]
+      };
+      state.aiMealPlanIsSimulation = true;
+      saveState();
+      renderAiMealPlan();
+      showToast('แสดงตารางอาหารโหมดจำลองเรียบร้อยแล้ว');
+    }
+
+    function renderAiMealPlan() {
+      const box = document.getElementById('ai-meal-result');
+      const data = state.aiMealPlan;
+      if (!data || !Array.isArray(data.meals)) return;
+
+      const totalCal = Math.round(data.meals.reduce((s, m) => s + (Number(m.calories) || 0), 0));
+      const totalPro = Math.round(data.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0));
+      const simBanner = state.aiMealPlanIsSimulation
+        ? `<div class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-[11px] font-bold text-amber-900 flex items-center justify-between gap-2">
+             <span>🧪 โหมดจำลอง (Demo Simulation — ยังไม่ได้ใส่ Gemini API Key)</span>
+             <button type="button" onclick="openApiKeyModal()" class="underline text-emerald-700">ใส่ Key เพื่อใช้ AI จริง</button>
+           </div>`
+        : '';
+
+      box.innerHTML = `
+        ${simBanner}
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">
+          <p class="font-bold">สรุปคำแนะนำ: <span class="font-normal">${escapeHtml(data.summary || '')}</span></p>
+          <p class="mt-1 font-bold text-emerald-700">รวมทั้งวัน: ${totalCal.toLocaleString('th-TH')} kcal • โปรตีน ${totalPro} กรัม</p>
+        </div>
+<!-- ... existing code ... -->
+    function showAiError(title, desc, customActionsHtml = '') {
+      document.getElementById('ai-error-title').textContent = title;
+      document.getElementById('ai-error-desc').textContent = desc;
+      const actionsEl = document.getElementById('ai-error-actions');
+      if (customActionsHtml) {
+        actionsEl.innerHTML = customActionsHtml;
+      } else {
+        actionsEl.innerHTML = `
+          <button type="button" disabled class="px-3.5 py-1.5 rounded-lg bg-slate-300 text-slate-500 text-xs font-bold cursor-not-allowed">
+            🔒 ปุ่มบันทึกถูกล็อก (ไม่ใช่อาหาร)
+          </button>
+          <button type="button" onclick="retakeLivePhoto()"
+            class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors">
+            📸 ถ่ายรูปอาหารใหม่
+          </button>`;
+      }
+      document.getElementById('ai-error-box').classList.remove('hidden');
+      document.getElementById('ai-result-card').classList.add('hidden');
+    }
+
+    function simulateFoodScanForDemo() {
+      aiBaseResult = {
+        foodName: 'ข้าวกะเพราอกไก่ไข่ดาว (โหมดจำลอง)',
+        servingSize: '1 จาน',
+        calories: 560,
+        protein: 36,
+        carbs: 58,
+        fat: 18,
+        ingredients: ['อกไก่สับ', 'ใบกะเพรา', 'ข้าวหอมมะลิ', 'ไข่ดาว'],
+        confidence: 90
+      };
+      document.getElementById('ai-error-box').classList.add('hidden');
+      document.getElementById('ai-res-name').value = aiBaseResult.foodName;
+      document.getElementById('ai-res-portion').value = aiBaseResult.servingSize;
+      document.getElementById('ai-res-confidence').textContent = `โหมดจำลอง (Demo) • ความมั่นใจ ${aiBaseResult.confidence}%`;
+      document.getElementById('ai-res-ingredients').innerHTML = aiBaseResult.ingredients
+        .map(i => `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs">${escapeHtml(i)}</span>`)
+        .join('');
+      applyAiMultiplier(1);
+      document.getElementById('ai-result-card').classList.remove('hidden');
+      showToast('แสดงผลวิเคราะห์โหมดจำลอง (ไม่ได้เรียก Gemini API จริง)');
+    }
+
+    async function analyzeFoodImage() {
+      if (!aiImageBase64) return;
+
+      if (!hasConfiguredApiKey()) {
+        showAiError(
+          '🔑 ยังไม่ได้ตั้งค่า Gemini API Key',
+          'กรุณาตั้งค่า Gemini API Key ของคุณเพื่อส่งรูปอาหารให้ AI วิเคราะห์จริง หรือเลือก "ทดลองโหมดจำลอง" เพื่อดูตัวอย่างการทำงานของระบบ',
+          `<button type="button" onclick="openApiKeyModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+             🔑 ตั้งค่า Gemini API Key
+           </button>
+           <button type="button" onclick="simulateFoodScanForDemo()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
+             🧪 ทดลองโหมดจำลอง (แจ้งชัดเจน)
+           </button>
+           <button type="button" onclick="retakeLivePhoto()" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 text-xs font-bold transition-colors">
+             📸 ถ่ายรูปใหม่
+           </button>`
+        );
+        openApiKeyModal('กรุณากรอก Gemini API Key เพื่อใช้งานการสแกนรูปอาหาร AI จริง หรือปิดหน้าต่างนี้เพื่อทดลองโหมดจำลอง');
+        return;
+      }
+
+      const overlay = document.getElementById('ai-loading-overlay');
+      const btn = document.getElementById('btn-analyze-ai');
+      overlay.classList.remove('hidden');
+      btn.disabled = true;
+      document.getElementById('ai-error-box').classList.add('hidden');
+      document.getElementById('ai-result-card').classList.add('hidden');
+<!-- ... existing code ... -->
+      const activeKey = getEffectiveApiKey();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${activeKey}`;
+
+      try {
+<!-- ... existing code ... -->
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateApiKeyBadges();
+      renderThaiDate();
+      hydratePlannerForm();
+      renderPlannerResult();
+      renderDashboard();
+      renderFoodList();
+      if (state.aiMealPlan) renderAiMealPlan();
+<!-- ... existing code ... -->
